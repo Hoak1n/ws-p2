@@ -1,0 +1,16 @@
+const http = require("http");
+const bl = require("bl");
+
+http.get(process.argv[2], function (response) {
+  response.pipe(
+    bl(function (err, data) {
+      if (err) {
+        return console.error(err);
+      }
+      const content = data.toString();
+
+      console.log(content.length);
+      console.log(content);
+    })
+  );
+});
